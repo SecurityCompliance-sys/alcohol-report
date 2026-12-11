@@ -1397,7 +1397,9 @@ function restoreDraft(){
   if(d.ptype==="transport"){ $("pt_transport").checked=true; onTypeChange(); }
   else if(d.ptype==="general"){ $("pt_general").checked=true; onTypeChange(); }
   if(d.singleTest){ $("singleTest").checked=true; onSingleTestToggle(); }
-  if(d.caseId){ caseId=d.caseId; $("caseIdDisplay").textContent=caseId; }
+  // เลขเคส: ใช้ของร่างเดิมต่อเฉพาะถ้าเป็นร่าง "วันนี้" — ร่างค้างข้ามวันให้คงเลขใหม่ (วันที่ปัจจุบันที่ init สร้างไว้)
+  { const q=n=>String(n).padStart(2,"0"), dt=new Date(), ymd=`${dt.getFullYear()}${q(dt.getMonth()+1)}${q(dt.getDate())}`;
+    if(d.caseId && String(d.caseId).slice(4,12)===ymd){ caseId=d.caseId; $("caseIdDisplay").textContent=caseId; } }
   syncReading("result1"); syncReading("result2");
   updateSeverity();
   // ประกาศให้รู้ว่ามีร่างเก่าถูกกู้คืน — เครื่องป้อมใช้ร่วมกันหลายกะ
